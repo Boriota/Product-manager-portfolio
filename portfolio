@@ -1,0 +1,976 @@
+import React, { useState, useEffect } from 'react';
+import { 
+  Linkedin, 
+  Moon, 
+  Sun, 
+  ChevronRight, 
+  FileText,
+  Layers, 
+  Zap, 
+  Target, 
+  Cpu, 
+  Search, 
+  Users, 
+  Terminal, 
+  BarChart3, 
+  TrendingUp, 
+  Sparkles, 
+  Briefcase, 
+  GraduationCap, 
+  Award, 
+  CheckCircle2, 
+  ArrowLeft, 
+  Quote 
+} from 'lucide-react';
+
+/**
+ * PORTFOLIO DATA CONFIGURATION
+ * Centralized data object containing all content for the portfolio.
+ */
+const DATA = {
+  name: "Ayobami Adelugba",
+  role: "0-1 Product Manager",
+  tagline: "I help teams turn ideas into shipped products.",
+  experience_summary: "8+ years designing & managing digital products",
+  email: "ayobamiadelugba@gmail.com",
+  summary: "I’m a 0→1 Product Manager who thrives in fast-paced, ambiguous environments and is known for shipping. I specialize in B2B SaaS and enterprise products, with a strong foundation in user research, UX, and execution. I’ve led products from concept to launch, including AI-powered workflows embedded in enterprise systems, helping teams make faster decisions and differentiate in competitive markets.",
+  
+  philosophy: [
+    {
+      title: "Start with the problem, not the solution",
+      desc: "I invest time in framing the right problem before building, and I’m willing to reframe when evidence changes.",
+      icon: <Target size={20} className="text-blue-500" />
+    },
+    {
+      title: "Use research to gain clarity, not slow momentum",
+      desc: "I apply just-enough user and customer research to reduce risk and inform decisions—especially in fast-moving, early-stage work.",
+      icon: <Search size={20} className="text-purple-500" />
+    },
+    {
+      title: "Design for systems, not just features",
+      desc: "I think in workflows, platforms, and constraints, which is critical for B2B SaaS and enterprise products.",
+      icon: <Layers size={20} className="text-orange-500" />
+    },
+    {
+      title: "Bias toward execution and learning",
+      desc: "I ship in increments, make deliberate tradeoffs, and prioritize momentum over perfection.",
+      icon: <Zap size={20} className="text-yellow-500" />
+    },
+    {
+      title: "Treat AI as a capability, not a gimmick",
+      desc: "I focus on where AI meaningfully improves experience, efficiency, or decision-making—especially within existing tools and workflows.",
+      icon: <Cpu size={20} className="text-emerald-500" />
+    },
+    {
+      title: "Optimize for outcomes, not output",
+      desc: "I measure success by adoption, impact, and learning—not by the number of features shipped.",
+      icon: <TrendingUp size={20} className="text-rose-500" />
+    }
+  ],
+
+  projects: [
+    {
+      id: "comp-benchmarking",
+      title: "AI-Powered Compensation Benchmarking for African Companies",
+      subtitle: "Enterprise HR Tech — Pariti",
+      tags: ["AI Capability", "B2B SaaS", "Data Strategy"],
+      focus: "Integrated proprietary AI models into core HR workflows to provide real-time market insights, improving decision speed for leadership teams.",
+      color: "emerald",
+      content: {
+        context: "Pariti was building products to support African startups and scaleups. As hiring competition increased, companies struggled to make confident compensation decisions due to fragmented, unreliable salary data across African markets. The opportunity was to create Africa’s first verified salary benchmarking product—embedded into HR workflows—to help companies make faster, more credible compensation decisions.",
+        problem: [
+          "HR teams and founders relied on anecdotal or imported compensation data.",
+          "Lacked trust in existing salary reports.",
+          "Took too long to finalize offers, leading to lost candidates.",
+          "The challenge wasn’t just data availability—it was trust, usability, and adoption."
+        ],
+        role: "I worked as a Product Manager on this initiative, owning problem framing, AI use-case identification, MVP scope, cross-functional execution (data, eng, growth), and GTM strategy.",
+        discovery: {
+          insight: "Early assumptions focused on 'more data = better decisions.' Research showed this was flawed. Users cared more about confidence ranges than raw numbers, and trust mattered more than volume.",
+          shift: "This reframed the product from a 'salary database' to a decision-support workflow."
+        },
+        decisions: {
+          built: [
+            "AI used to aggregate and normalize verified signals, not just predict blindly.",
+            "Designed around confidence bands instead of precise numbers.",
+            "Limited early access to protect data credibility.",
+            "Price for seriousness to avoid casual misuse."
+          ],
+          notBuilt: [
+            "Fully customizable analytics dashboards (early stage).",
+            "AI 'recommendation engines' without explainability."
+          ]
+        },
+        execution: "I defined MVP scope and success metrics, worked closely with data science on model constraints, and partnered with design to keep insights lightweight and readable.",
+        impact: [
+          "Enabled companies to make compensation decisions faster.",
+          "Differentiated Pariti in a competitive HR tooling market.",
+          "Contributed to increased product adoption and market positioning.",
+          "Established a foundation for additional HR intelligence tools."
+        ],
+        reflection: "The biggest learning was that AI adoption depends more on trust design than model sophistication. Solving the human side of AI mattered more than technical ambition."
+      }
+    },
+    {
+      id: "ivr-campaign-redesign",
+      title: "Reimagining a Complex IVR Campaign Management System",
+      subtitle: "Enterprise Systems Design — Viamo",
+      tags: ["Systems Thinking", "B2B SaaS", "UX Strategy"],
+      focus: "Transforming a high-complexity internal tool into a self-serve product by restructuring information architecture and task sequences.",
+      color: "blue",
+      content: {
+        context: "At Viamo, the internal Campaign Management System powered large-scale IVR (Interactive Voice Response) campaigns across multiple global organizations. While powerful, the system was complex and not designed for external, self-serve users. The goal was to determine what it would take to turn this deeply technical internal tool into a usable, self-serve product.",
+        problem: [
+          "Information architecture was optimized for internal experts, not customers.",
+          "Complex task sequences required high levels of training to avoid operator error.",
+          "Critical actions were fragmented across different modules, breaking user flow.",
+          "The system prioritized backend feature availability over user task completion."
+        ],
+        role: "As a Senior Product Designer/Strategist, I led the systems-level audit. I focused on restructuring the system itself rather than just redesigning screens, mapping the path from 'expert-only' to 'self-serve ready.'",
+        discovery: {
+          insight: "Complexity came from structure, not features. Users struggled more with *where* actions lived than *how* to perform them. Better grouping and sequencing would remove the perceived difficulty.",
+          shift: "Rather than adding simpler features, I focused on restructuring the IA to align with the natural campaign lifecycle."
+        },
+        decisions: {
+          built: [
+            "Simplified information architecture based on task-sequence mapping.",
+            "Clear content placement logic to centralize campaign assets.",
+            "Calendar-based campaign planning for temporal visibility.",
+            "Decision-focused analytics to help users optimize active campaigns."
+          ],
+          notBuilt: [
+            "Granular server-side configuration toggles (abstracted for users).",
+            "Legacy bulk-upload protocols (replaced with intuitive workflows)."
+          ]
+        },
+        execution: "I studied how internal users actually worked: mapped existing IA, observed task sequences/workarounds, interviewed implementation managers, and analyzed exactly where cognitive load broke down.",
+        impact: [
+          "Blueprint for transitioning a complex legacy tool into a productized SaaS offering.",
+          "Identified structural friction points that led to a 0→1 redesign concept.",
+          "Demonstrated how systems design can simplify high-stakes technical workflows."
+        ],
+        reflection: "This project reinforced that in B2B/Enterprise systems, the 'skeleton' (the structure) is often more important than the 'skin' (the UI) for usability."
+      }
+    },
+    {
+      id: "talent-referral",
+      title: "Building a 0→1 Talent Referral Platform Under Scaling Constraints",
+      subtitle: "Venture-backed Ecosystem — Pariti",
+      tags: ["0-1 Product", "Scaling", "Discovery"],
+      focus: "Architected a scalable referral infrastructure from scratch. Balanced technical debt with rapid growth to ensure a successful zero-to-one launch.",
+      color: "blue",
+      content: {
+        context: "Pariti experimented with a talent referral idea using no-code tools. The concept gained traction quickly and generated revenue—but the manual, no-code system couldn’t handle the weight of rapid growth.",
+        problem: [
+          "No-code infrastructure hit technical ceilings and couldn’t scale.",
+          "Manual backend processes slowed operations to a crawl.",
+          "Lack of visibility into referrer activity caused engagement drop-off.",
+          "Critical Question: Should this be productized—and how?"
+        ],
+        role: "As Product Manager, I owned the productization decision support, defined the MVP scope, conducted user research, and coordinated engineering/design for launch readiness.",
+        discovery: {
+          insight: "Research revealed recruiters were the true power users. We discovered that feedback loops were entirely missing and that referrer motivation depended heavily on visibility and recognition.",
+          shift: "We moved from a manual logging 'hack' to a structured, recognition-driven platform."
+        },
+        decisions: {
+          built: [
+            "Lightweight, responsive web app (optimized for desktop recruiters).",
+            "Referrer-first experience focus.",
+            "Dashboards for visibility into referral status.",
+            "Structured feedback loops and basic gamification."
+          ],
+          notBuilt: [
+            "Native mobile application (not needed for core user workflow).",
+            "Advanced automation (deferred to ensure speed to market)."
+          ]
+        },
+        execution: "I drove user workshops to validate features, managed engineering handoffs, and led QA and launch coordination to ensure the first version met market expectations.",
+        impact: [
+          "Platform successfully scaled to 6,000+ active referrers.",
+          "Significantly reduced manual operational overhead.",
+          "Established 'Pariti Talent' as a core, revenue-generating product."
+        ],
+        reflection: "0→1 success required extreme restraint—building just enough to scale without overengineering the foundation."
+      }
+    },
+    {
+      id: "merchant-conversion",
+      title: "Improving Merchant Conversion in a B2B Payments Platform",
+      subtitle: "Fintech Infrastructure — Interswitch",
+      tags: ["Optimization", "UX Research", "Fintech"],
+      focus: "Redesigned complex onboarding and payment flows. Reduced merchant drop-off and increased activation through data-driven UX enhancements.",
+      color: "orange",
+      content: {
+        context: "Quickteller Business is a B2B payments platform used by merchants to manage transactions. Despite strong traffic, merchant onboarding and conversion rates lagged.",
+        problem: [
+          "Unclear value proposition during early onboarding.",
+          "Friction in early flows causing user frustration.",
+          "Poor visibility into next steps required for activation.",
+          "Direct negative impact on platform revenue growth."
+        ],
+        role: "I worked in a Product Manager capacity, responsible for defining the conversion problem, prioritizing funnel improvements, and aligning design, engineering, and business stakeholders.",
+        discovery: {
+          insight: "I analyzed funnel drop-off points, user patterns, and merchant feedback. The key insight was that merchants weren’t confused by the product—they were unsure *why* they should continue.",
+          shift: "We moved from adding 'help' features to clarifying 'value' moments in the onboarding flow."
+        },
+        decisions: {
+          built: [
+            "Value proposition messaging integrated early in onboarding.",
+            "Eliminated unnecessary steps in the initial sign-up.",
+            "Introduced progress tracking and visible benefits.",
+            "Focus purely on flow efficiency."
+          ],
+          notBuilt: [
+            "New features or complex dashboard tools.",
+            "Deferred adding secondary account management settings until post-activation."
+          ]
+        },
+        execution: "I coordinated the complete funnel redesign, drove iterative testing, and managed stakeholder reviews to ensure release sequencing didn't interrupt existing business operations.",
+        impact: [
+          "+46% increase in conversion rate.",
+          "–56% reduction in onboarding drop-off.",
+          "+20% increase in merchant sign-ups.",
+          "+17% increase in platform revenue."
+        ],
+        reflection: "Small, focused execution beats large feature bets when growth is blocked by friction."
+      }
+    }
+  ],
+
+  explorations: [
+    {
+      id: "ai-discovery",
+      title: "AI-Assisted Product Discovery (Pariti Idea Box)",
+      subtitle: "Product Thinking & AI",
+      tags: ["AI Experiment", "Discovery", "Automation"],
+      focus: "Leveraging Large Language Models to streamline discovery workflows, synthesize feedback, and improve product decision speed.",
+      color: "purple",
+      content: {
+        context: "Product teams often struggle with idea overload, prioritization bias, and shallow validation—especially in fast-moving environments where the pressure to build often overrides the need to think.",
+        problem: [
+          "Idea overload leading to decision paralysis.",
+          "Prioritization bias toward 'loudest' stakeholders rather than high-impact signals.",
+          "Shallow validation due to speed and resource constraints.",
+          "Difficulty maintaining structured reflection during rapid development cycles."
+        ],
+        role: "I built the AI-assisted 'Idea Box' to explore how LLMs could support better product discovery and prioritization without replacing human judgment. The goal was to build a 'thinking partner,' not a decision-maker.",
+        discovery: {
+          insight: "AI is most useful when it sharpens human thinking, not when it attempts to 'decide' for the team. Constraints and intentional prompts matter far more than raw model intelligence.",
+          shift: "Moved from 'AI Automation' to 'AI-Assisted Reflection'—prioritizing depth over speed."
+        },
+        decisions: {
+          built: [
+            "AI-powered idea expansion and 'stress-test' prompts.",
+            "Lightweight validation modules based on known product heuristics.",
+            "Tradeoff-thinking framework to force structured comparisons.",
+            "Prioritization support to identify blind spots in human logic."
+          ],
+          notBuilt: [
+            "Automated roadmap generation (too high-risk and removes ownership).",
+            "Customer-facing 'feedback bots' (focus was kept on internal discovery leverage)."
+          ]
+        },
+        execution: "I experimented with prompt engineering that forced specific thinking styles (e.g., 'Pre-mortem' or 'Second-order effects'). I focused on creating leverage by reducing the cognitive load of synthesis and noise-filtering.",
+        impact: [
+          "Identified where AI creates true leverage (synthesis) vs where it creates noise (generic ideas).",
+          "Shaped internal principles for responsible AI usage in product discovery.",
+          "Demonstrated a mature approach to AI—focused on curiosity without the hype."
+        ],
+        reflection: "This exploration proved that the value of AI in product management isn't in 'doing the work' but in helping the human in the loop think better. Curiosity without hype is the key to AI product maturity."
+      }
+    },
+    {
+      id: "ivr-user-behavior",
+      title: "Studying User Behavior in a Niche Domain",
+      subtitle: "Deep User Research — Viamo",
+      tags: ["Research", "User Behavior", "B2B"],
+      focus: "Conducting qualitative studies to understand mental models of technical users in specialized, non-standard software environments.",
+      color: "orange",
+      content: {
+        context: "At Viamo, we operated a highly specialized internal tool used to create and manage IVR-based campaigns (surveys, marketing, training) delivered via phone trees across multiple global regions. The users were implementation managers working under high operational pressure to build complex sequences often in low-connectivity environments.",
+        problem: [
+          "Complexity was perceived as 'high' despite a fixed feature set.",
+          "Users relied heavily on memory and external workarounds rather than the system.",
+          "High operator error risk due to fragmented workflow modules.",
+          "Difficulty interpreting performance data in the context of campaign creation."
+        ],
+        role: "I led a behavioral research study focused on cognitive load and workflow clarity. My goal was to understand the mental models of these expert users to identify why the system felt 'hard' versus 'manageable.'",
+        discovery: {
+          insight: "The system wasn’t 'too complex'—it was misaligned with how users reasoned through their work. The core issue was behavioral sequencing, not UI clarity.",
+          shift: "Moving from usability 'polish' to deep structural alignment with user intent."
+        },
+        decisions: {
+          built: [
+            "Re-grouping modules around 'User Intent' (Setup → Logic → Launch).",
+            "Clarifying campaign flow with persistent state indicators.",
+            "Introducing calendar-based thinking for scheduling and conflict detection.",
+            "Strategic feedback loops to reduce reliance on user memory."
+          ],
+          notBuilt: [
+            "Complete UI overhaul (focused on structure first).",
+            "Automated campaign building (prioritized manual control and visibility)."
+          ]
+        },
+        execution: "I focused on behavior over opinion: mapped real-task navigation, identified where users paused or backtracked, and documented coping strategies. I complemented this with workflow mapping and IA analysis.",
+        impact: [
+          "Blueprint for conceptual restructuring used to inform Viamo's self-serve roadmap.",
+          "Identified structural friction points that accounted for 80% of operator hesitation.",
+          "Drove a shift in internal thinking from 'feature-first' to 'intent-first' design."
+        ],
+        reflection: "This study proved that in niche technical domains, alignining the system architecture with user reasoning is more impactful than any visual redesign."
+      }
+    },
+    {
+      id: "nocode-prototyping",
+      title: "No-Code Workflow Prototyping",
+      subtitle: "Rapid Validation — Pariti",
+      tags: ["MVP", "No-Code", "Execution"],
+      focus: "Building functional high-fidelity prototypes to validate complex logic and user flows before committing expensive engineering resources.",
+      color: "emerald",
+      content: {
+        context: "In early product discovery, speed matters, but building full systems too early increases risk and costs. At Pariti, we needed a way to move from 'hunch' to 'functional insight' without the overhead of a full engineering build cycle.",
+        problem: [
+          "High engineering costs for early-stage feature validation.",
+          "Difficulty explaining complex logic or workflows with static design mocks.",
+          "Slow feedback loops between product discovery and user testing.",
+          "The 'building the wrong thing' risk inherent in rapid scaling environments."
+        ],
+        role: "I used no-code tools to bridge the gap between abstract requirements and production-ready specifications. I focused on building functional, high-fidelity prototypes to validate complex logic and user flows.",
+        discovery: {
+          insight: "Static designs tell you how it looks; functional prototypes tell you how it feels. Real user friction only emerges when people have to complete a task with data that matters to them.",
+          shift: "Moving from 'Visual Prototyping' to 'Functional Logic Validation'."
+        },
+        decisions: {
+          built: [
+            "Functional workflow prototypes using Bubble and Softr.",
+            "Logic-heavy automation flows (Zapier/Make) to simulate backend processing.",
+            "Real data integration to test user reactions to personalized results.",
+            "Embedded feedback triggers at key friction points in the flow."
+          ],
+          notBuilt: [
+            "Scalable backend architecture (purposely kept fragile to ensure speed).",
+            "Production-grade security protocols (standardized for testing environments only)."
+          ]
+        },
+        execution: "I built functional prototypes in days rather than weeks. This helped reduce time-to-learning and informed which ideas were worth deeper investment by testing product direction before engineering investment.",
+        impact: [
+          "Reduced time-to-learning by ~70% compared to traditional dev cycles.",
+          "Prevented investment in two high-effort features that failed during no-code testing.",
+          "Provided engineers with 'interactive specs' that significantly reduced build-time ambiguity."
+        ],
+        reflection: "No-code isn't about avoiding code—it's about deferring it until you're certain it's the right solution. It’s a tool for buying certainty in early product work."
+      }
+    }
+  ],
+
+  workHistory: [
+    {
+      company: "DotsLive — Canada",
+      role: "Product Manager",
+      period: "Sep 2025 — Present",
+      desc: "Owning product execution for an AI-powered community platform. Delivering AI-agent–driven workflows to scale engagement and sustain meaningful collaboration."
+    },
+    {
+      company: "Pariti",
+      role: "Product Manager",
+      period: "May 2023 — Jun 2025",
+      desc: "Led discovery for B2B/Enterprise HR products. Validated AI-powered talent workflows and compensation benchmarking through rapid experimentation."
+    },
+    {
+      company: "Viamo — Canada",
+      role: "Senior Product Designer",
+      period: "Feb 2021 — May 2023",
+      desc: "Led user research and workflow analysis for complex internal platforms across multiple markets. Simplified complex systems to improve global usability."
+    },
+    {
+      company: "Interswitch Group",
+      role: "Product Designer",
+      period: "Jan 2018 — Feb 2021",
+      desc: "Designed UX for large-scale financial products serving merchants. Supported product launches and usability improvements for adoption and conversion goals."
+    }
+  ],
+
+  skills: [
+    {
+      category: "Discovery & Definition",
+      context: "Strategic Intent",
+      items: ["Problem framing", "User interviews", "Requirement mapping", "MVP scoping", "Problem statements"]
+    },
+    {
+      category: "Execution & Delivery",
+      context: "Tactical Ownership",
+      items: ["Backlog ownership", "Sprint planning", "Eng/Design partnership", "Scope management", "Iterative shipping"]
+    },
+    {
+      category: "UX & Design Strategy",
+      context: "User Advocacy",
+      items: ["Journey mapping", "Usability testing", "Flow translation", "Design partnering", "UX advocacy"]
+    },
+    {
+      category: "B2B & Enterprise",
+      context: "Complex Systems",
+      items: ["Workflow design", "Stakeholder needs", "Platform awareness", "Compliance needs", "Business alignment"]
+    },
+    {
+      category: "AI & Data Thinking",
+      context: "Modern Capability",
+      items: ["Practical AI use cases", "AI team collaboration", "Model awareness", "Qualitative signals", "Impact measurement"]
+    },
+    {
+      category: "Alignment & Comms",
+      context: "Team Velocity",
+      items: ["PRDs & briefs", "Decision comms", "Expectation management", "X-functional syncs", "Ambiguity navigation"]
+    }
+  ],
+
+  education: [
+    {
+      school: "Schulich School of Business, York University",
+      degree: "Master of Business Administration in Technology leadership",
+      desc: "Focus: Technology, innovation, product strategy, and data-driven decision making"
+    },
+    {
+      school: "Covenant University",
+      degree: "Bachelor’s Degree, Mechanical Engineering",
+      desc: ""
+    }
+  ],
+
+  tools: [
+    { 
+      category: "Design & Build", 
+      items: ["Figma", "Webflow", "Replit", "Gemini", "Whimsical"],
+      icon: <Terminal size={16} />
+    },
+    { 
+      category: "Research", 
+      items: ["Dovetail", "Maze", "Typeform"],
+      icon: <Search size={16} />
+    },
+    { 
+      category: "Analytics", 
+      items: ["Mixpanel", "Hotjar", "Google Analytics", "Tableau", "Excel"],
+      icon: <BarChart3 size={16} />
+    },
+    { 
+      category: "Collaboration", 
+      items: ["Jira", "Confluence", "Notion", "Miro", "Figjam", "Slack"],
+      icon: <Users size={16} />
+    }
+  ]
+};
+
+/**
+ * MAIN COMPONENT: App
+ * Handles theme, routing (views), and overall layout.
+ */
+const App = () => {
+  const [isDarkMode, setIsDarkMode] = useState(false);
+  const [activeTab, setActiveTab] = useState('projects');
+  const [currentView, setCurrentView] = useState('home'); 
+  const [selectedProject, setSelectedProject] = useState(null);
+
+  // Initialize theme based on system preference
+  useEffect(() => {
+    if (window.matchMedia('(prefers-color-scheme: dark)').matches) {
+      setIsDarkMode(true);
+    }
+  }, []);
+
+  const openProject = (project) => {
+    if (project.content) {
+      setSelectedProject(project);
+      setCurrentView('detail');
+      window.scrollTo(0, 0);
+    }
+  };
+
+  const closeProject = () => {
+    setCurrentView('home');
+    setSelectedProject(null);
+  };
+
+  /**
+   * VIEW: PROJECT DETAIL
+   * Renders the deep-dive content for a specific project or exploration.
+   */
+  if (currentView === 'detail' && selectedProject) {
+    const { content, title, subtitle, tags } = selectedProject;
+    return (
+      <div className={`${isDarkMode ? 'dark' : ''}`}>
+        <div className="min-h-screen transition-colors duration-300 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-blue-100 dark:selection:bg-blue-900">
+          
+          <nav className="fixed top-0 w-full z-50 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-lg border-b border-zinc-100 dark:border-zinc-900">
+            <div className="max-w-4xl mx-auto px-6 h-16 flex items-center justify-between">
+              <button onClick={closeProject} className="flex items-center gap-2 text-sm font-bold text-zinc-500 hover:text-blue-600 transition-colors">
+                <ArrowLeft size={16} /> Back to Work
+              </button>
+              <button 
+                onClick={() => setIsDarkMode(!isDarkMode)}
+                className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors text-zinc-500"
+              >
+                {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            </div>
+          </nav>
+
+          <main className="max-w-4xl mx-auto px-6 pt-32 pb-32">
+            <header className="space-y-6 border-b border-zinc-100 dark:border-zinc-900 pb-12 mb-16">
+              <div className="flex flex-wrap gap-2">
+                {tags.map(tag => (
+                  <span key={tag} className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-3 py-1 rounded-full">
+                    {tag}
+                  </span>
+                ))}
+              </div>
+              <h1 className="text-4xl md:text-5xl font-extrabold tracking-tight leading-tight">{title}</h1>
+              <p className="text-xl text-zinc-500 font-medium">{subtitle}</p>
+            </header>
+
+            <div className="space-y-24">
+              {/* Context Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Context</h2>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">{content.context}</p>
+                </div>
+              </section>
+
+              {/* Problem Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">The Problem</h2>
+                </div>
+                <div className="md:col-span-8 space-y-4">
+                  {content.problem.map((p, i) => (
+                    <div key={i} className="flex gap-3">
+                      <div className="mt-1.5 w-1.5 h-1.5 rounded-full bg-rose-500 flex-shrink-0" />
+                      <p className="text-lg text-zinc-600 dark:text-zinc-300">{p}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Role Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">My Role</h2>
+                </div>
+                <div className="md:col-span-8">
+                  <div className="p-6 bg-zinc-50 dark:bg-zinc-900 rounded-2xl border border-zinc-100 dark:border-zinc-800">
+                    <p className="text-lg font-medium leading-relaxed">{content.role}</p>
+                  </div>
+                </div>
+              </section>
+
+              {/* Discovery Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Discovery & Thinking</h2>
+                </div>
+                <div className="md:col-span-8 space-y-6">
+                  <div className="relative p-8 border-l-4 border-blue-500 bg-blue-50/30 dark:bg-blue-900/10 italic">
+                    <Quote className="absolute -top-3 -left-3 text-blue-500 fill-blue-500 opacity-20" size={40} />
+                    <p className="text-xl text-zinc-700 dark:text-zinc-200 leading-relaxed font-medium">
+                      "{content.discovery.insight}"
+                    </p>
+                  </div>
+                  <p className="text-lg text-zinc-600 dark:text-zinc-300 font-bold">Shift: {content.discovery.shift}</p>
+                </div>
+              </section>
+
+              {/* Decisions Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Strategy & Decisions</h2>
+                </div>
+                <div className="md:col-span-8 space-y-10">
+                  <div>
+                    <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-4">Key Decisions:</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {content.decisions.built.map((d, i) => (
+                        <div key={i} className="p-4 rounded-xl bg-white dark:bg-zinc-900 border border-zinc-100 dark:border-zinc-800 flex items-start gap-3">
+                          <CheckCircle2 size={16} className="text-emerald-500 mt-1 flex-shrink-0" />
+                          <span className="text-sm font-medium">{d}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                  <div>
+                    <h3 className="text-sm font-bold text-zinc-400 uppercase tracking-widest mb-4">Intentional Tradeoffs:</h3>
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                      {content.decisions.notBuilt.map((d, i) => (
+                        <div key={i} className="p-4 rounded-xl border border-zinc-100 dark:border-zinc-800 opacity-60 flex items-start gap-3">
+                          <div className="w-1 h-1 rounded-full bg-zinc-400 mt-2 flex-shrink-0" />
+                          <span className="text-sm">{d}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </section>
+
+              {/* Execution Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Execution</h2>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="text-lg leading-relaxed text-zinc-600 dark:text-zinc-300">{content.execution}</p>
+                </div>
+              </section>
+
+              {/* Impact Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8 p-10 bg-zinc-900 text-white rounded-[2rem] dark:bg-white dark:text-zinc-900">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest opacity-50">Impact</h2>
+                </div>
+                <div className="md:col-span-8 space-y-6">
+                  {content.impact.map((imp, i) => (
+                    <div key={i} className="flex gap-4 items-start">
+                      <TrendingUp className="text-emerald-400 mt-1 flex-shrink-0" size={20} />
+                      <p className="text-xl font-bold">{imp}</p>
+                    </div>
+                  ))}
+                </div>
+              </section>
+
+              {/* Reflection Section */}
+              <section className="grid grid-cols-1 md:grid-cols-12 gap-8">
+                <div className="md:col-span-4">
+                  <h2 className="text-sm font-bold uppercase tracking-widest text-blue-600 dark:text-blue-400">Reflection</h2>
+                </div>
+                <div className="md:col-span-8">
+                  <p className="text-xl font-medium leading-relaxed italic text-zinc-700 dark:text-zinc-200">"{content.reflection}"</p>
+                </div>
+              </section>
+            </div>
+
+            <footer className="mt-32 pt-16 border-t border-zinc-100 dark:border-zinc-900 text-center">
+               <button onClick={closeProject} className="px-8 py-3 bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-xl font-bold hover:scale-105 transition-transform">
+                  Back to All Work
+               </button>
+            </footer>
+          </main>
+        </div>
+      </div>
+    );
+  }
+
+  /**
+   * VIEW: HOME
+   * Default landing view showing intro, work, and history.
+   */
+  return (
+    <div className={`${isDarkMode ? 'dark' : ''}`}>
+      <div className="min-h-screen transition-colors duration-300 bg-white dark:bg-zinc-950 text-zinc-900 dark:text-zinc-100 font-sans selection:bg-blue-100 dark:selection:bg-blue-900">
+        
+        {/* Navigation Bar */}
+        <nav className="fixed top-0 w-full z-50 bg-white/70 dark:bg-zinc-950/70 backdrop-blur-lg border-b border-zinc-100 dark:border-zinc-900">
+          <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+            <div className="flex items-center gap-2">
+              <div className="w-8 h-8 bg-blue-600 rounded-lg flex items-center justify-center text-white font-bold text-xs italic">
+                AA
+              </div>
+              <span className="font-bold tracking-tight text-sm hidden sm:block">
+                {DATA.name.toUpperCase()}
+              </span>
+            </div>
+            
+            <div className="flex items-center gap-6">
+              <div className="hidden md:flex items-center gap-6 text-sm font-medium text-zinc-500 dark:text-zinc-400">
+                <a href="#work" className="hover:text-blue-600 transition-colors">Work</a>
+                <a href="#about" className="hover:text-blue-600 transition-colors">Philosophy</a>
+                <a href="#me" className="hover:text-blue-600 transition-colors">About</a>
+                <a href="#tools" className="hover:text-blue-600 transition-colors">Tools</a>
+              </div>
+              <div className="h-4 w-[1px] bg-zinc-200 dark:bg-zinc-800 hidden md:block"></div>
+              <button 
+                onClick={() => setIsDarkMode(!isDarkMode)}
+                className="p-2 rounded-full hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors text-zinc-500"
+              >
+                {isDarkMode ? <Sun size={18} /> : <Moon size={18} />}
+              </button>
+            </div>
+          </div>
+        </nav>
+
+        {/* Hero Section */}
+        <header className="max-w-7xl mx-auto px-6 pt-32 pb-20">
+          <div className="max-w-4xl space-y-6 md:space-y-8">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 text-xs font-bold uppercase tracking-wider">
+              <Zap size={12} /> {DATA.role}
+            </div>
+            <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight leading-tight md:leading-[1.1]">
+              Hi, I’m a <span className="bg-gradient-to-r from-blue-600 to-indigo-500 bg-clip-text text-transparent">Product Manager</span> focused on turning complex problems into shipped digital products.
+            </h1>
+          </div>
+        </header>
+
+        {/* Summary Statement */}
+        <section className="max-w-7xl mx-auto px-6 py-20 border-t border-zinc-100 dark:border-zinc-900">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+            <div className="lg:col-span-4">
+              <h2 className="text-xl md:text-2xl font-bold tracking-tight text-blue-600 dark:text-blue-400">The Problem I Solve</h2>
+            </div>
+            <div className="lg:col-span-8">
+              <p className="text-xl md:text-2xl font-medium leading-relaxed text-zinc-600 dark:text-zinc-300">
+                {DATA.summary}
+              </p>
+            </div>
+          </div>
+        </section>
+
+        {/* Product Philosophy */}
+        <section id="about" className="max-w-7xl mx-auto px-6 py-20 bg-zinc-50/50 dark:bg-zinc-900/20 rounded-[2rem] border border-zinc-100 dark:border-zinc-900 mb-20">
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+            <div className="space-y-4">
+              <h2 className="text-3xl font-bold tracking-tight">How I Think</h2>
+              <p className="text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                I approach product work by creating clarity under ambiguity and executing toward measurable outcomes.
+              </p>
+            </div>
+            <div className="lg:col-span-2 grid grid-cols-1 md:grid-cols-2 gap-x-12 gap-y-12">
+              {DATA.philosophy.map((item, i) => (
+                <div key={i} className="space-y-4">
+                  <div className="w-10 h-10 rounded-xl bg-white dark:bg-zinc-800 border border-zinc-200 dark:border-zinc-700 flex items-center justify-center shadow-sm">
+                    {item.icon}
+                  </div>
+                  <h3 className="font-bold text-lg leading-tight">{item.title}</h3>
+                  <p className="text-sm text-zinc-500 dark:text-zinc-400 leading-relaxed">
+                    {item.desc}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        {/* Work Section (Tabs for Projects/Explorations) */}
+        <section id="work" className="max-w-7xl mx-auto px-6 py-24 space-y-16">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-8">
+            <div className="space-y-4">
+              <h2 className="text-4xl font-extrabold tracking-tight">Case Studies</h2>
+              <div className="flex p-1 bg-zinc-100 dark:bg-zinc-900 rounded-xl w-fit">
+                <button 
+                  onClick={() => setActiveTab('projects')}
+                  className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${activeTab === 'projects' ? 'bg-white dark:bg-zinc-800 shadow-sm text-blue-600 dark:text-blue-400' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'}`}
+                >
+                  <Briefcase size={16} /> Projects
+                </button>
+                <button 
+                  onClick={() => setActiveTab('explorations')}
+                  className={`px-6 py-2 rounded-lg text-sm font-bold transition-all flex items-center gap-2 ${activeTab === 'explorations' ? 'bg-white dark:bg-zinc-800 shadow-sm text-purple-600 dark:text-purple-400' : 'text-zinc-500 hover:text-zinc-900 dark:hover:text-zinc-100'}`}
+                >
+                  <Sparkles size={16} /> Explorations
+                </button>
+              </div>
+            </div>
+            <p className="max-w-md text-zinc-500 dark:text-zinc-400 italic text-sm leading-relaxed">
+              {activeTab === 'projects' 
+                ? "Deep-dives into professional product leadership, zero-to-one launches, and enterprise growth." 
+                : "Experimental projects focused on AI capability, rapid prototyping, and user research in niche domains."}
+            </p>
+          </div>
+
+          {/* Dynamic Grid for Projects/Explorations */}
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 animate-in fade-in slide-in-from-bottom-4 duration-700">
+            {activeTab === 'projects' ? (
+              DATA.projects.map((project, i) => (
+                <div key={i} onClick={() => openProject(project)} className="group p-8 bg-white dark:bg-zinc-900/5 border border-zinc-200 dark:border-zinc-800 rounded-3xl hover:border-blue-500/50 hover:shadow-2xl hover:shadow-blue-500/5 transition-all cursor-pointer relative overflow-hidden">
+                  <div className={`absolute top-0 right-0 w-24 h-24 bg-${project.color}-500/5 blur-3xl -mr-12 -mt-12`}></div>
+                  <div className="space-y-6 relative z-10">
+                    <div className="flex flex-wrap gap-2">
+                      {project.tags.map(tag => (
+                        <span key={tag} className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold group-hover:text-blue-600 transition-colors leading-snug">{project.title}</h3>
+                      <p className="text-sm text-zinc-400 font-medium mb-4 mt-1">{project.subtitle}</p>
+                      <p className="text-zinc-600 dark:text-zinc-400 text-sm leading-relaxed">
+                        {project.focus}
+                      </p>
+                    </div>
+                    <div className="pt-2 flex items-center gap-2 text-zinc-900 dark:text-white font-bold text-sm">
+                      Read Project Story <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+              ))
+            ) : (
+              DATA.explorations.map((item, i) => (
+                <div key={i} onClick={() => openProject(item)} className="group p-8 bg-white dark:bg-zinc-900/5 border border-zinc-200 dark:border-zinc-800 rounded-3xl hover:border-purple-500/50 hover:shadow-2xl hover:shadow-purple-500/5 transition-all cursor-pointer relative overflow-hidden">
+                   <div className="absolute top-0 right-0 w-24 h-24 bg-purple-500/5 blur-3xl -mr-12 -mt-12"></div>
+                  <div className="space-y-6 relative z-10">
+                    <div className="flex flex-wrap gap-2">
+                      {item.tags.map(tag => (
+                        <span key={tag} className="text-[10px] font-bold uppercase tracking-widest text-zinc-400 bg-zinc-100 dark:bg-zinc-800 px-2 py-0.5 rounded-full">
+                          {tag}
+                        </span>
+                      ))}
+                    </div>
+                    <div>
+                      <h3 className="text-xl font-bold group-hover:text-purple-600 transition-colors leading-snug">{item.title}</h3>
+                      <p className="text-sm text-zinc-400 font-medium mb-4 mt-1">{item.subtitle}</p>
+                      <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed">
+                        {item.focus}
+                      </p>
+                    </div>
+                    <div className="pt-2 flex items-center gap-2 text-zinc-900 dark:text-white font-bold text-sm">
+                      View Experiment <ChevronRight size={14} className="group-hover:translate-x-1 transition-transform" />
+                    </div>
+                  </div>
+                </div>
+              ))
+            )}
+          </div>
+        </section>
+
+        {/* Experience & Education Section */}
+        <section id="me" className="max-w-7xl mx-auto px-6 py-24 space-y-20 border-t border-zinc-100 dark:border-zinc-900">
+          <div className="space-y-4">
+            <h2 className="text-4xl font-extrabold tracking-tight">Me in a Nutshell</h2>
+            <p className="text-zinc-500 dark:text-zinc-400 max-w-2xl leading-relaxed">
+              A consolidated view of my professional journey, academic foundation, and core competencies.
+            </p>
+          </div>
+
+          <div className="space-y-20">
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-20">
+              {/* Experience Timeline */}
+              <div className="lg:col-span-8 space-y-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 bg-emerald-100 dark:bg-emerald-900/30 text-emerald-600 dark:text-emerald-400 rounded-lg">
+                    <Briefcase size={20} />
+                  </div>
+                  <h3 className="text-2xl font-bold tracking-tight">Experience</h3>
+                </div>
+                <div className="space-y-12 relative before:absolute before:inset-0 before:ml-1 before:-translate-x-px before:h-full before:w-0.5 before:bg-gradient-to-b before:from-zinc-200 before:via-zinc-200 before:to-transparent dark:before:from-zinc-800 dark:before:via-zinc-800 dark:before:to-transparent">
+                  {DATA.workHistory.map((job, i) => (
+                    <div key={i} className="relative pl-8">
+                      <div className="absolute left-0 top-1 w-2.5 h-2.5 bg-emerald-500 rounded-full border-4 border-white dark:border-zinc-950 shadow-sm"></div>
+                      <div className="flex flex-col md:flex-row md:items-baseline justify-between gap-1 mb-2">
+                        <h4 className="font-bold text-xl text-zinc-900 dark:text-zinc-100">{job.role}</h4>
+                        <span className="text-xs font-bold text-zinc-400 uppercase tracking-widest">{job.period}</span>
+                      </div>
+                      <p className="text-sm font-semibold text-emerald-600 dark:text-emerald-400 mb-2">{job.company}</p>
+                      <p className="text-zinc-600 dark:text-zinc-400 leading-relaxed text-sm max-w-2xl">{job.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+
+              {/* Education List */}
+              <div className="lg:col-span-4 space-y-8">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="p-2 bg-orange-100 dark:bg-orange-900/30 text-orange-600 dark:text-orange-400 rounded-lg">
+                    <GraduationCap size={20} />
+                  </div>
+                  <h3 className="text-2xl font-bold tracking-tight">Education</h3>
+                </div>
+                <div className="space-y-10">
+                  {DATA.education.map((edu, i) => (
+                    <div key={i} className="group">
+                      <h4 className="font-bold text-zinc-900 dark:text-zinc-100 leading-snug group-hover:text-orange-600 transition-colors">{edu.degree}</h4>
+                      <p className="text-sm font-medium text-zinc-500 dark:text-zinc-400 mt-1">{edu.school}</p>
+                      <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-2 leading-relaxed italic">{edu.desc}</p>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Competencies Grid */}
+            <div className="space-y-10">
+              <div className="flex items-center gap-3">
+                <div className="p-2 bg-blue-100 dark:bg-blue-900/30 text-blue-600 dark:text-blue-400 rounded-lg">
+                  <Award size={20} />
+                </div>
+                <h3 className="text-2xl font-bold tracking-tight">Core Competencies</h3>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                {DATA.skills.map((skillGroup, i) => (
+                  <div key={i} className="p-6 bg-zinc-50/50 dark:bg-zinc-900/40 border border-zinc-100 dark:border-zinc-800 rounded-2xl hover:border-blue-500/30 transition-all group">
+                    <div className="mb-4">
+                      <h4 className="font-bold text-zinc-900 dark:text-zinc-100 leading-tight group-hover:text-blue-600 transition-colors">{skillGroup.category}</h4>
+                      <p className="text-[10px] font-bold text-zinc-400 uppercase tracking-wider mt-1">{skillGroup.context}</p>
+                    </div>
+                    <ul className="space-y-2">
+                      {skillGroup.items.map((item, j) => (
+                        <li key={j} className="flex items-start gap-2 text-xs text-zinc-600 dark:text-zinc-400 leading-tight">
+                          <CheckCircle2 size={12} className="mt-0.5 text-zinc-300 dark:text-zinc-700 flex-shrink-0" />
+                          {item}
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Tools Section */}
+        <section id="tools" className="max-w-7xl mx-auto px-6 py-20 space-y-12">
+          <h2 className="text-4xl font-extrabold tracking-tight">Tools</h2>
+          <div className="bg-zinc-900 dark:bg-white text-white dark:text-zinc-900 rounded-[2rem] p-12 overflow-hidden relative border border-zinc-100 dark:border-zinc-800">
+            <div className="relative z-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
+              {DATA.tools.map((group, i) => (
+                <div key={i} className="space-y-4">
+                  <h4 className="text-xs font-bold uppercase tracking-widest opacity-50 flex items-center gap-2">
+                    {group.icon} {group.category}
+                  </h4>
+                  <div className="flex flex-wrap gap-2">
+                    {group.items.map(tool => (
+                      <span key={tool} className="text-sm font-medium px-3 py-1 bg-white/10 dark:bg-zinc-900/5 rounded-full border border-white/5 dark:border-zinc-900/5">
+                        {tool}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              ))}
+            </div>
+            <div className="absolute top-0 right-0 w-64 h-64 bg-blue-600 blur-[120px] rounded-full -mr-32 -mt-32 opacity-20"></div>
+          </div>
+        </section>
+
+        {/* Footer & Contact */}
+        <footer className="max-w-7xl mx-auto px-6 py-32 text-center space-y-12">
+          <div className="space-y-4">
+            <h2 className="text-4xl md:text-5xl font-extrabold tracking-tight">Contact</h2>
+          </div>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <a 
+              href={`mailto:${DATA.email}`}
+              className="w-full sm:w-auto px-10 py-4 bg-blue-600 text-white rounded-2xl font-bold shadow-xl shadow-blue-500/20 hover:scale-105 transition-all"
+            >
+              Contact Me
+            </a>
+            <button className="w-full sm:w-auto px-10 py-4 border border-zinc-200 dark:border-zinc-800 rounded-2xl font-bold flex items-center justify-center gap-2 hover:bg-zinc-50 dark:hover:bg-zinc-900 transition-colors">
+              <FileText size={18} /> Resume
+            </button>
+          </div>
+          <div className="flex items-center justify-center gap-8 pt-12">
+            <a 
+              href="https://www.linkedin.com/in/ayobamiadelugba/" 
+              target="_blank" 
+              rel="noopener noreferrer" 
+              className="text-zinc-400 hover:text-blue-600 transition-colors"
+            >
+              <Linkedin size={24} />
+            </a>
+          </div>
+          <p className="text-xs text-zinc-400 font-medium">© {new Date().getFullYear()} {DATA.name.toUpperCase()} — 0-1 PRODUCT MANAGEMENT</p>
+        </footer>
+
+      </div>
+    </div>
+  );
+};
+
+export default App;
